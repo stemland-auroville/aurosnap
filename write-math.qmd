@@ -1,0 +1,398 @@
+# Writing mathematics
+
+![](images/v24/media/image30.png){width="6.267716535433071in"
+height="4.138888888888889in"}
+
+write math \[3/4 + 2 3/4 = 3 1/2\] size \[20\] width \[ \] at \[ \]
+(numbers_v17.xml; replaces write wrapped, write fraction, write
+expression and write number) writes text and mathematics at at, a
+position (a list x, y), or, when at is empty, from where the sprite is;
+the sprite's y is the line the numbers sit on, and the sprite ends after
+the last thing written, so the next write carries on. width (empty: to
+the right edge of the stage) starts a new line at a space.
+
+Text is the default; put equations between \$ signs. A mark works on the
+next number or word, and { } groups anything longer. The table lists
+every mark; write math examples 1 to 15 show them on the stage.
+
+  -------------------- -------------------------------- ---------------
+  **You type**         **It writes**                    **Where**
+
+  the sum is 7         plain text                       outside \$ \$
+                                                        (the default)
+
+  \$2x + 3y = 7\$      2𝑥 + 3𝑦 = 7: between \$ signs    starts and ends
+                       letters are variables, in a      maths
+                       maths font                       
+
+  \$A = \\t{length} \* 𝐴 = length × width: \\t{ }       inside \$ \$
+  \\t{width}\$         writes words                     
+
+  3/4                  a fraction, 3 over 4 (no spaces  both
+                       around /)                        
+
+  2 3/4                a mixed number                   both
+
+  3/4 / 4/5            3/4 ÷ 4/5 (spaces around /)      both
+
+  {3+4}/7              3+4 over 7; braces group and are both
+                       never written                    
+
+  {(3+4)}/7            (3+4) over 7, brackets shown     both
+
+  \$x/2\$ \${a+b}/c\$  𝑥 over 2, 𝑎+𝑏 over 𝑐             inside \$ \$
+
+  km/h                 km/h: a slash between words      outside \$ \$
+                       stays a slash                    
+
+  2\^3 10\^12          2³, 10¹²: \^ raises the whole    both
+                       next number or word              
+
+  2\^{n+1}             2 to the n+1: { } for more than  both
+                       one piece                        
+
+  x_1 101_2            x₁, 101₂: \_ writes below        both
+
+  3 \* 4               3 × 4                            both
+
+  5 - 2                5 − 2 (a real minus sign)        both
+
+  \~12 \~{12 hundreds} 12 struck out with a red line    both
+
+  (1/2 + 3/4) \* 4     round brackets that grow to fit  both
+                       what is inside                   
+
+  \\\[1/2 + 1\\\]      square and curly brackets that   both
+  \\{x\\}              grow to fit                      
+
+  \$\[a + b\] \* 2\$   \[𝑎 + 𝑏\] × 2: plain square      inside \$ \$
+                       brackets                         
+
+  \[605\] \[4.56\]     each digit in its place colour:  outside \$ \$
+                       ones orange, tens blue, hundreds 
+                       green, thousands violet; tenths, 
+                       hundredths lighter               
+
+  \[615\]{10}          the whole number in that place's outside \$ \$
+  \[12\]{H}            colour: 615 tens, 12 hundreds    
+                       ({1}, {10}, {100}, {1000},       
+                       {0.1}... or O, T, H, Th, t, h,   
+                       th)                              
+
+  \[12 hundreds\] \[1  the number and the word in that  outside \$ \$
+  ten\]                place's colour                   
+
+  \\sqrt 16 \\sqrt     √16: a root over the next number both
+  {x\^2}               or { }                           
+
+  0.\\bar 3            0.3 with a bar over the 3        both
+
+  \\\$5 \\\^ \\\~ \\/  the mark itself: \$5, \^, \~, /, both
+  \\\[                 \[                               
+
+  it costs \$5         a single \$ with no partner is   outside \$ \$
+                       written as it is                 
+
+  \>= \<= != =\>       ≥ ≤ ≠ ⇒ (typed shortcuts; \\gte  both
+                       \\lte \\becomes also work)       
+
+  \\union              ∪ ∩ △                            both
+  \\intersection                                        
+  \\symmetric                                           
+
+  \\in \\notin         ∈ ∉ ⊂ ∅                          both
+  \\subset \\empty                                      
+
+  \\N \\Z \\Q \\R      ℕ ℤ ℚ ℝ                          both
+
+  \\therefore          ∴ ∵                              both
+  \\because                                             
+
+  \\pm \\approx \\pi   ± ≈ π ∞ ° → ⇔                    both
+  \\infinity \\deg                                      
+  \\to \\iff                                            
+
+  \\alpha \\beta       α β θ                            both
+  \\theta                                               
+
+  \\f{sin}{x}          sin(x), HCF(12, 18): any name    both
+  \\f{HCF}{12, 18}     upright, the rest in brackets    
+                       that grow                        
+
+  \\color{red}{5}      in that colour: red, blue,       both
+  \\color{tens}{30}    green, orange, purple, grey,     
+                       black, or a place name           
+
+  \\box{x = 7}         the expression in a box          both
+
+  \\abs{-3}            \|−3\|, bars that grow           both
+
+  \\matrix{1, 2; 3, 4} a matrix in tall square          both
+                       brackets: commas between items,  
+                       ; between rows                   
+
+  \\d{3.14159}{2}      3.14: rounded to that many       both
+                       decimals; zeros at the end are   
+                       dropped (\\d{2.5}{2} is 2.5)     
+
+  0.\\dot 3            0.3 with a dot over the 3        both
+                       (recurring)                      
+
+  \\cbrt 27            ∛27, and a root with any index   both
+  \\sqrt\[4\]{16}                                       
+
+  2:3 :: 4:6           2 : 3 :: 4 : 6, ratio and        both
+                       proportion spaced (after a       
+                       number, or in \$ \$)             
+
+  4\\carry{1}7         a small red carried digit, a     both
+  6\\borrow{1}2        small blue borrowed digit        
+
+  \\sh{102x32}         column multiplication (up to 999 both
+  \\sh{1210/12}        × 999) and long division         
+                       (divisor up to 99), digits       
+                       coloured by place, carries red   
+                       on top (numbers_v23.xml)         
+
+  \\sh\*{42\^2}        the star adds grey notes beside  both
+  \\sh\*{23x46}        each row: 4² \| 2², = 23 × 6, 1  
+                       T = 10 O, 6 × 2                  
+
+  \\sh{1210/2}{2}      a second bracket draws up to     both
+  \\sh{47\^2}{1}       that step only (a row, or a      
+                       place in division); without it   
+                       everything is drawn              
+
+  \\sh{47\^2}          the short cut for a square (10   both
+  \\sh{123\^2}         to 999) or a cube (10 to 99),    
+  \\sh{47\^3}          drawn in rows under the line     
+                       with the answer                  
+                       (numbers_v22.xml)                
+
+  \\cancel{2}          2 with a red diagonal stroke,    both
+                       for cancelling                   
+
+  first\\\\second      a new line                       both
+
+  \\t{\\sqrt}          \\sqrt: \\t{ } writes anything   both
+                       exactly as typed                 
+  -------------------- -------------------------------- ---------------
+
+![](images/v24/media/v2image22.png){width="3.6in" height="2.7in"}
+
+![](images/v24/media/v2image23.png){width="3.6in" height="2.7in"}
+
+![](images/v24/media/v2image24.png){width="3.6in" height="2.7in"}
+
+![](images/v24/media/v2image25.png){width="3.6in" height="2.7in"}
+
+![](images/v24/media/v2image26.png){width="3.6in" height="2.7in"}
+
+![](images/v24/media/v2image27.png){width="3.6in" height="2.7in"}
+
+![](images/v24/media/v2image28.png){width="3.6in" height="2.7in"}
+
+![](images/v24/media/v2image29.png){width="3.6in" height="2.7in"}
+
+![](images/v24/media/v2image30.png){width="3.6in" height="2.7in"}
+
+![](images/v24/media/v2image31.png){width="3.6in" height="2.7in"}
+
+![](images/v24/media/v2image32.png){width="3.6in" height="2.7in"}
+
+![](images/v24/media/v2image33.png){width="3.6in" height="2.7in"}
+
+**write number (hidden in numbers_v17c.xml).** write math does it:
+\[605\] colours each digit by its place, and \[615\]{10} or \[12\]{H}
+writes the whole number in one place's colour (615 tens, 12 hundreds).
+Place labels are not written.
+
+![](images/v24/media/v2image34.png){width="3.6in" height="2.7in"}
+
+is \[13\] \[prime ▾ / square / cube / recurring decimal\]
+(numbers_v18.xml, in Operators; replaces is prime) reports true or
+false. prime: a whole number from 2 whose only factors are 1 and itself.
+square: a whole number times itself (49). cube: a whole number times
+itself three times (27). recurring decimal: a fraction such as 1/3 whose
+decimal never ends (3/8 = 0.375 ends, so false: in lowest terms its
+bottom has only 2s and 5s), or a decimal such as 0.142857142857, judged
+by its repeating digits.
+
+**write expression** *(was expression)* is a snap function that modifies
+the write function to include a power by preceding it with a '\^'.
+Removed in numbers_v17c.xml: write math writes powers, 88\^{23}.
+
+![](images/v24/media/image1.png){width="2.963542213473316in"
+height="0.7839599737532809in"}
+![](images/v24/media/image3.png){width="0.6458333333333334in"
+height="0.5625in"}
+
+The **roman numeral of** *(was deci2roman)* is a reporter block that
+converts the Decimal numbers into Roman numbers. It needs a whole number
+from 1; other inputs give a message.
+
+![](images/v24/media/image65.png){width="3.323380358705162in"
+height="0.8647036307961505in"}
+
+The **roman multiplication steps** *(was romanMulti)* is a reporter
+block that offers the algorithm that roman multiplication uses with
+decimal numbers.
+
+![](images/v24/media/image58.png){width="5.9070745844269466in"
+height="3.3858891076115487in"}
+
+The **show roman multiplication** *(was roman multiplication
+stepsTable)* is a command block that uses the **romanMulti** (reporter)
+and creates a table of roman numeral multiplications. Each column is as
+wide as its longest entry.
+
+![](images/v24/media/image71.png){width="6.268055555555556in"
+height="0.39305555555555555in"}
+
+![](images/v24/media/image66.png){width="4.677736220472441in"
+height="1.8960979877515312in"}
+
+**square short cut** *(was twoDigitSquareMethod)* is a snap function in
+the numbers library for you to practice and see if your result is
+correct. In numbers_v17c.xml it has at \[ \]: a position (a list x, y)
+to start from; empty is the sprite's position. In numbers_v22.xml it is
+drawn by write math \\sh{47\^2} and works for numbers from 10 to 999.
+
+**How the short cut works (numbers_v22.xml).** For 47, the first row is
+the squares of the digits as pairs: 16 \| 49 (4² = 16 hundreds, green;
+7² = 49 ones, orange). Under it comes 2 × 4 × 7 = 56, shifted one place,
+so it is 56 tens (blue). Adding the columns from the right, the carries
+are written small and red on top of the first row, and the answer 2209
+is coloured digit by digit. For three digits, 123: 01 \| 04 \| 09, then
+2bc = 12 shifted one place, 2ac = 6 shifted two and 2ab = 4 shifted
+three: 15129. Each part keeps the colour of its place until it is added
+up.
+
+![](images/v24/media/v2image35.png){width="6.2in"
+height="2.384615048118985in"}
+
+## Multiplication and division with \\sh (numbers_v23.xml)
+
+\\sh{102x32} writes 102 over × 32 and one row for each digit of 32 that
+is not 0: 204 (102 × 2) and + 3060 (102 × 30), then the answer 3264. The
+carries of each row are written small and red on top of the first
+number, the first row's nearest; once a later row is written, the
+earlier carries are crossed out. The carries of the adding go on top of
+the first row. Numbers up to 999 × 999.
+
+\\sh{1210/12} writes a long division: the divisor, the bracket and the
+dividend, with the quotient on top, each digit over its place. A place
+too small to share is turned into the next place (1 thousand becomes 10
+hundreds: a small red 1 before the next digit). Each place then has two
+rows: what is shared (12) and what is taken away (− 12), with a line
+under them; what is left is carried into the next place. The last row is
+the remainder, and the final line is 1210 ÷ 12 = 100 r 10. The divisor
+can be up to 99.
+
+Add a star for notes: \\sh\*{1210/12} writes 1 Th = 10 H, 1 × 12, 1 T =
+10 O, 0 × 12 and remainder 10 beside the rows; \\sh\*{42\^2} writes 4²
+\| 2² and 2 × 4 × 2; \\sh\*{42\^3} writes 4³ \| 2³, 3 × 4 × 2² and 3 ×
+4² × 2. Add a second bracket to draw only up to a step: in a square or a
+cube each row is a step and the answer is the last; in a multiplication
+each row is a step; in a division each place is a step, so
+\\sh{1210/2}{1} turns the thousand into hundreds, {2} shares the
+hundreds and {3} the tens.
+
+![](images/v24/media/v2image36.png){width="6.2in"
+height="2.2239129483814524in"}
+
+![](images/v24/media/v2image37.png){width="6.2in"
+height="2.2733333333333334in"}
+
+## Roman numerals with \\sh (numbers_v24.xml)
+
+\\sh{roman 34} writes XXXIV and \\sh{roman 23×45} draws the old Roman
+way of multiplying: halve the left number and double the right one, row
+by row, and strike out the rows whose left number is even; the rows not
+struck add up to the answer. The numerals are not coloured, because they
+have no place value. A single number can be from 1 to 3999; the
+multiplication takes numbers up to 999. The three Roman blocks that did
+this before (roman numeral of, roman multiplication steps, show roman
+multiplication) are hidden in this version; \\sh calls them.
+
+![](images/v24/media/image63.png){width="3.661111111111111in"
+height="1.3736111111111111in"}
+![](images/v24/media/image67.png){width="1.6611111111111112in"
+height="1.5215277777777778in"}
+
+You can of course make a project out of it that lets people practice
+with squares and if they get it incorrect you can show the result.
+
+**cube short cut** *(was twoDigitCubeMethod)* is a snap function in the
+numbers library for you to practice and see if your result is correct.
+In numbers_v17c.xml it has at \[ \] as well. In numbers_v22.xml it is
+drawn by write math \\sh{47\^3}, for numbers from 10 to 99: for 10a + b
+the first row is a³ and then b³ as three digits (64 \| 343), then 3ab²
+shifted one place (588) and 3a²b shifted two (336), added with the
+carries on top: 103823. The answer keeps its zeros, so 42³ is 74088.
+
+![](images/v24/media/image72.png){width="3.64375in"
+height="1.426388888888889in"}
+![](images/v24/media/image78.png){width="1.4in"
+height="1.5131944444444445in"}
+
+You can of course make a project out of it that lets people practice
+with cubes and if they get it incorrect you can show the result.
+
+Two functions have been added for including the Indian Mathematics
+rule-of-3 to have (known, known result, wish, and to find wish result)
+e.g., known 5 mangoes is Rs.25, 7 mangoes is how much is written as (5,
+25, 7, ?) and solved as 25x7/5 = 35.
+
+**write rule of 3 \[question\]** *(was ruleof3Question)* takes the three
+input numbers and the font size. In numbers_v17c.xml one block does
+both: write rule of 3 \[question ▾ / answer\] \[12\] \[34\] \[22\]
+direct \[✓\] all in one \[ \] size \[22\] at \[ \]; question writes the
+question, answer the working and the answer.
+
+**write rule of 3 \[answer\]** *(was ruleOf3Solution)* takes the three
+inputs, whether it is direct or inverse proportionality (True is direct
+False is indirect), font size to write in, and whether the results have
+to have all cancellations done together or in steps as lower equivalent
+fractions.
+
+![](images/v24/media/image19.png){width="4.473958880139983in"
+height="2.2369794400699914in"}
+
+The result produced is shown below:
+
+![](images/v24/media/image11.png){width="2.3307830271216097in"
+height="1.263875765529309in"}
+
+Visual examples of rule-of-3 are available in numbers examples. In
+numbers_v15.xml there are 10 examples; 8, 9 and 10 use show factors.
+
+This visual examples of rule-of-3 uses the fact that all circles are
+similar. By knowing the core circle 7 has a perimeter of around 44 we
+can use the rule-of-3 to find the perimeter of other circles. This shows
+the visual for a circle of radius 21.
+
+![](images/v24/media/image6.png){width="4.947916666666667in"
+height="3.6875in"}
+
+The function used is circle which takes radius and a scaling factor
+along with the center to draw a circle.
+
+The function arcAlongCircle allows to draw any arc length on a circle,
+here we use the perimeter of the circle of radius 7 to show that three
+of them can fit on the circle with radius 21. The **Example_of_Numbers**
+has this example.
+
+![](images/v24/media/image75.png){width="4.73626312335958in"
+height="4.838542213473316in"}
+
+The second example is - similar scaled triangles. Here we use the
+functions triangle90 and dimension to draw and put dimensions on the
+triangle. We can visually see what the rule of three is allowing us to
+calculate.
+
+![](images/v24/media/image59.png){width="4.017097550306212in"
+height="4.223958880139983in"}
+
+Another example - Angle and arclength. For a given angle the arc length
+scales with radius

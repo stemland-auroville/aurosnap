@@ -1,0 +1,132 @@
+# Factors, HCF and LCM
+
+## Prime factor circles
+
+A prime factor circle is a ring cut into equal parts, one part for each
+prime factor: 12 = 2 × 2 × 3 has three parts. 2 is gold, 3 teal, 5
+indigo, 7 rose and every bigger prime grey; a prime is a whole ring. The
+parts are equal because they count the factors; they do not show their
+sizes. Multiplying puts parts together and dividing takes them away, so
+the circles show common factors, HCF, LCM and cancelling at a glance.
+(The idea comes from the prime factor circles of Polypad; these blocks
+have their own colours and drawing.)
+
+draw factor circle \[12\] size \[70\] show primes \[✓\] at \[ \] (hidden
+in numbers_v18.xml: show factor circles \[13\] draws one number) draws
+one circle, the parts in prime order clockwise from 12 o'clock. Tick
+show primes to write each part's prime on it. size is the width (70); at
+is the centre as a list x, y, or empty for the sprite's position.
+Reports the list of prime factors. Whole numbers from 1 to 999999.
+
+show factor circles \[HCF of 12, 18\] size \[70\] show primes \[✓\] at
+\[ \] clear stage \[✓\] draws a question about factors, written the way
+it is said. \* and x also mean ×; / and : also mean ÷. Whole numbers
+from 1 to 9999.
+
+**HCF of 12, 18 and LCM of 16, 24.** Each number is drawn with its
+primes written under it. For HCF the parts every number has are marked
+with a dark arc, and the HCF is drawn from them (6). For LCM every prime
+is taken as many times as the number that has the most of it, and those
+parts are marked (four 2s from 16, one 3 from 24: 48). Two or more
+numbers.
+
+![](images/v24/media/v2image19.png){width="6.2in"
+height="1.3450404636920386in"}
+
+**× and ÷ with brackets.** The expression is drawn as circles, then line
+by line: the innermost bracket is worked out first, then all the parts
+come together. (3 × 4) × 5 and 3 × (4 × 5) end in the same circle. With
+÷ the answer is drawn as a fraction, a top circle over a bottom circle,
+with the parts they share faded because they cancel; if the bottom has
+parts left the answer stays a fraction (30 ÷ 4 = 15/2).
+
+![](images/v24/media/v2image20.png){width="6.2in"
+height="1.9855369641294838in"}
+
+**A common factor in a sum.** For a sum of products such as 3 × 5 + 3 ×
+4, the first line marks the parts all the terms share. The second line
+takes them out: 3 × (5 + 4) = 3 × 9 = 27. The bracket is added as
+numbers first, because adding does not keep factors: 5 and 4 share no
+part, but 5 + 4 = 9 = 3 × 3. Below on the right: show factors 36 as
+prime circles.
+
+![](images/v24/media/v2image21.png){width="6.2in"
+height="1.7293383639545057in"}
+
+**What it reports.** A list of pairs: item result of it is the answer (a
+fraction as text, such as 15/2) and item primes of it is its prime
+factors. A picture that does not fit is made smaller, with a 2-second
+message.
+
+Messages: HCF and LCM need two or more numbers; whole numbers from 1 to
+9999; a sum must be a sum of products (no ÷ or brackets in it); brackets
+must match; any other character is named so it can be fixed.
+
+## Factors as rectangles
+
+show factors \[12\] unique \[✓\] labels \[ \] as \[rectangles\] size
+\[12\] at \[ \] clear stage \[✓\] draws the factors of a whole number
+from 1 to 100 as tokens in rectangles of rows and columns, one rectangle
+for each way of making the number: 12 gives 1 × 12, 2 × 6 and 3 × 4.
+Tick unique to show each pair once; untick it to also show 4 × 3, 6 × 2
+and 12 × 1. It reports the list of pairs, rows then columns.
+
+Small gaps between the tokens show the prime factors, and a coloured
+bracket under the columns and beside the rows shows the first split (2
+orange, 3 blue, 5 green, 7 purple, larger primes red); a side that is a
+prime has one bracket. Each rectangle has its rows × columns written
+under it. Tick labels to write how each side is made (6 = 3 groups of
+2). A side longer than 20 tokens shows the first 8 tokens, three dots
+and the last 8.
+
+size is the size of a token (12); if the rectangles do not fit, they are
+made smaller and a message gives the size used for 2 seconds. at is the
+top left of the picture, as a position; empty means the top left of the
+stage. Other numbers give the message give a whole number from 1 to 100.
+The sprite is hidden after drawing.
+
+![](images/v24/media/v2image38.png){width="3.6in" height="2.7in"}
+
+![](images/v24/media/v2image39.png){width="3.6in" height="2.7in"}
+
+**as prime circles (numbers_v15.xml).** as chooses rectangles (the
+pictures above) or prime circles: the number and each pair of factors
+are drawn as prime factor circles (see Prime factor circles in
+ShowNumbers), so you can see that the parts of the two circles of a pair
+together are the parts of the number. labels is not used for circles;
+size 12 gives circles about 60 wide (show factors examples 3).
+
+## HCF and LCM (numbers_v17.xml; in Fractions from numbers_v18.xml)
+
+show common multiples \[4, 6, 10\] step \[auto\] pause \[1\] secs at \[
+\] clear stage \[✓\] (ShowNumbers) shows the multiples of two or more
+numbers as rows of beads, one row for each number and one bead for each
+1: the beads come in groups of the number (4 beads for 4), in that
+number's own colour, dark and bright in turn, with the multiples written
+under the ends of the groups. A red line marks where all the rows first
+end together: the LCM. When the LCM is big the rows carry on below, so
+the beads stay big enough to see. step 0 only reports; auto draws the
+rows one after another; 1, 2, 3 draws up to that row. It reports the
+number of steps and the LCM.
+
+![](images/v24/media/v2image40.png){width="3.6in" height="2.7in"}
+
+LCM method \[300, 600\] factors \[ \] step \[auto\] pause \[1\] secs at
+\[ \] clear stage \[✓\] (Numbers) divides all the numbers by a factor
+they share, row by row, like a ladder. Give your own factors in order in
+factors, or leave it empty: it divides by 100 or 10 first when all the
+numbers end in zeros, otherwise by the largest common factor up to 11,
+and stops when the bottom row shares no factor. The HCF is the factors
+on the left multiplied; when no two numbers on the bottom row share a
+factor, the LCM is the left side times the bottom row. It reports the
+number of steps, the factors, the HCF and the LCM.
+
+![](images/v24/media/v2image41.png){width="3.6in" height="2.7in"}
+
+show HCF and LCM cuboid \[18\] \[12\] size \[20\] at \[ \] clear stage
+\[✓\] (ShowNumbers) draws 18 = 3 × 6 and 12 = 2 × 6 as rectangles with
+the same height, the HCF 6, and the smallest box with an 18 face and a
+12 face, 3 × 2 × 6 = 36: the LCM, each face times the other's missing
+side. It reports the HCF and the LCM.
+
+![](images/v24/media/v2image42.png){width="3.6in" height="2.7in"}

@@ -1,0 +1,57 @@
+# Triangles
+
+Triangle: Triangle_v3.xml
+
+![](images/v24/media/image54.png){width="6.291666666666667in"
+height="3.53125in"}
+
+![](images/v24/media/image25.png){width="6.268055555555556in"
+height="0.35138888888888886in"}
+
+The blocks **draw SSS triangle, draw ASA triangle, draw SAS triangle**
+draws a triangle for the given information, S-\>Side A-\>angle,
+**point** **angle** is the direction which it needs to be drawn.
+
+For the fixed triangle a **original** location and angle is set, before
+using this block, as the draw triangle block takes the current location
+of the sprite to draw the triangle.
+
+![](images/v24/media/image36.png){width="6.268055555555556in"
+height="0.3715277777777778in"}
+
+For the moving triangle, it can be drawn in a different location and in
+different direction using **current** **angle**.
+
+![](images/v24/media/image14.png){width="6.268055555555556in"
+height="0.4270833333333333in"}
+
+This project is to understand similar triangles, so game is turning and
+moving one triangle and fix it on the other to see whether it matches or
+not. To do that we use the above block **track redraw,** this needs
+**original** lo**c**ation of the first triangle(fixed triangle),
+**error** range for the error, like it is okay if the location and
+direction(**angle**) of the triangle is not exactly as the original
+location, **angle** is the original angle of the fixed triangle. Since,
+the triangle moves with the mouse pointer it needs to be linked with
+**when I clicked.**
+
+The moving triangle has a dot sprite at one ends of the triangle, when
+it's clicked by the user the sprite and the triangle moves along with
+the mouse pointer until it is again clicked, this is done by the **track
+redraw.**
+
+![](images/v24/media/image29.png){width="1.0939031058617672in"
+height="1.0209755030621173in"}
+
+It also gives a feedback, when it's clicked again on the fixed triangle.
+
+![](images/v24/media/image17.png){width="3.55257874015748in"
+height="1.1147386264216972in"}
+
+This rotates the moving triangle with in left side when the key 'l' is
+pressed.
+
+![](images/v24/media/image13.png){width="3.5317432195975504in"
+height="1.0209755030621173in"}
+
+This rotates the triangle in the right side, when 'r' is pressed.

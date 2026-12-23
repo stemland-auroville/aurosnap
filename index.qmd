@@ -1,0 +1,62 @@
+# Introduction {.unnumbered}
+
+When you have an environment like polypad to play with visual
+manipulatives why use Snap! for visualization? In essence, what can you
+do in Snap! that can't be done in polypad?
+
+1)  Variables: Polypad allows for very nice visualizations with fixed
+    values, however, making the e.g. sum of fractions change each time
+    with variables is unavailable. This brings up situations beyond what
+    you designed it with making it fun for you as well.
+
+2)  Animation: Snap allows for making things happen in animation limited
+    only by your imagination.
+
+3)  Interactivity: You can make games in snap that are not just about
+    demonstration or presentations but about interacting with what you
+    make.
+
+Of course, programming also helps you think logically and improve
+problem-solving, debugging. The longer you stay with a problem
+meaningfully the deeper learning and insights you develop about the
+problem or programming.
+
+To make building projects easier you don't have to start from Scratch
+(pun intended). We have created a starting xml which has many helpful
+functions that you can use. This file is the user guide for functions
+related to visualizing and working with numbers. When you load
+numbers_v24.xml in Snap! 12, the following special categories appear on
+the left side beyond the regular ones you see in Snap!
+
+Fractions
+
+Numbers
+
+ShowNumbers
+
+When you click on a category the functions related to that category
+appear under it. The first function in each category has Examples on how
+to use the blocks under that section in the program itself. This
+function will be called \<library\> examples \[n\] that can be checked
+and experimented with. Its name was Examples_of\_\<Library\> example#:
+before numbers_v13.xml; the pictures in this guide still show the old
+names.
+
+This function has only one input the example number you want to use. You
+can put numbers from 1 upto the max number described The examples are
+natural number examples (13: Dienes 1 to 9, number grid 10 to 12, the
+Yuktibhasha proof 13) and integer examples (18: integers and the
+staircase 1 to 11, APs 12 to 18) in ShowNumbers, numbers examples (5)
+and write math examples (15) in Numbers, and fractions examples (18) and
+factors examples (24: show factors and factor circles 1 to 11,
+divisibility 12 to 16, HCF and LCM 17 to 24) in Fractions; a number
+outside the range writes a reminder on the stage. You can see what all
+can be done by testing the examples by changing the input number.
+
+This allows you a chance to see the functions and one example of a
+context of where and how they can be used.
+
+You can then use it in a project or game, etc of your own. We touch upon
+the higher level functions. If you need something a little different
+then as you edit the functions you will find lower-level functions that
+you can change.

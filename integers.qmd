@@ -1,0 +1,110 @@
+# Integers and staircases
+
+**integer number line** *(was integerNumberLine)* allows integers to be
+looked at on the number line. Another visualization that is very useful
+to understand and make projects with integers. It takes the input as a
+list which is a range e.g. (-8, 8) and a step size e.g. 1 on the number
+line. at (a list x, y), width and size say where the line goes and how
+big its numbers are. With at empty the line starts at (−220, 0) as
+before; the numbers are now size 16.
+
+![](images/v24/media/image55.png){width="6.267716535433071in"
+height="0.5694444444444444in"}
+
+This is a reporter function and returns important information regarding
+the number line which can be used by other functions. This creates the
+following number line.
+
+![](images/v24/media/image79.png){width="4.864583333333333in"
+height="0.7395833333333334in"}
+
+The two functions tiled to this are
+
+**integer go to** *(was integer_goto)* - takes input as a list with axis
+information (e.g. axis_list) and moves to a specific point on the axis.
+
+**integer jump** *(was integer_jump)* - takes an input as a list with
+axis information (e.g. axis_list) and makes jumps (positive or negative)
+from the current position.
+
+The example gives a sample of putting these all together
+
+![](images/v24/media/image44.png){width="6.267716535433071in"
+height="1.875in"}
+
+This will create the integer number line then go to integer 4 and take
+-2 steps and end in 2. Try it out.
+
+## Integers step by step: show integers
+
+show integers \[2 - (3 - 5)\] step \[auto\] pause \[1.5\] secs subtract
+by \[take away\] show \[tokens\] size \[24\] at \[ \] clear stage \[✓\]
+shows an integer expression as red tokens (+) and black tokens (−), as
+arrows on a number line, or both, and works it out one step at a time.
+Brackets are worked out first, innermost first. A bracket around a
+single number, such as (−2), is just that number; other brackets are
+drawn as a brown box. The whole expression stays on the stage; tokens
+that go fade first, then vanish. Whole numbers up to 50; run it in the
+number_image sprite, whose costumes are the tokens.
+
+**subtract by.** take away reads every minus as remove. When there are
+not enough tokens to remove, zero pairs are added first: a red and a
+black, worth 0, drawn faded with 0 on them. Then the tokens are removed;
+each zero pair that was used leaves its other colour behind. flip turns
+the tokens after a minus over, red to black and black to red, and the
+minus becomes a plus; then red and black tokens pair off as zero pairs
+and go.
+
+![](images/v24/media/v2image8.png){width="3.4in"
+height="3.5416666666666665in"}
+
+**show.** tokens, number line or both. On the number line a red arrow
+walks right and a black arrow walks back; a new row starts when the
+direction changes, and a thin line joins the rows. remove walks back
+along what it removes, so a box marked remove is walked turned round and
+the walk always ends at the answer, the red dot. Zero pairs are not
+drawn on the line, so the line changes only when the expression does.
+Below: the start, step 2 and step 4 of 2 - (3 - 5).
+
+![](images/v24/media/v2image9.png){width="6.2in"
+height="1.0616437007874016in"}
+
+**step and what it reports.** step 0 shows the question: the expression
+as tokens, nothing worked out. auto plays every step, waiting pause
+seconds between them; 1, 2, 3... plays that step only, from the picture
+of the step before. The block reports a list of pairs: item steps of it
+is the list of step captions, item number of steps of it is how many
+there are, and item result of it is the answer. A script can loop over
+the steps and show one at a time. A too long picture is made smaller,
+with a 2-second message; a step number past the end shows the answer and
+says how many steps there are.
+
+Multiplication of Integers can be shown on the number line, but a more
+interesting way of visualizing multiplication of integers is with a
+staircase going up or down, indicating one negative number and going
+forward or back on it, indicating the second number of multiplication.
+
+**make staircase** *(was stair_make)* is a function that receives a
+range as input e.g. (-15, 15) and a corresponding step e.g. 3 that takes
+it up from -15 to 15. It is a reporter function that returns information
+about the stairs to it can be used it other functions. Hidden in
+numbers_v18.xml: use show staircase (below). at (a list x, y), width and
+height set the box it fills; with at empty it fills the stage as before.
+The fill is now pale so the step numbers are easy to read.
+
+![](images/v24/media/image20.png){width="6.267716535433071in"
+height="0.6111111111111112in"}
+
+This looks like
+
+![](images/v24/media/image24.png){width="3.5156255468066493in"
+height="2.6918799212598423in"}
+
+**staircase go to** *(was stair_go)* allows it to go to any step of
+choice directly e.g. 0 as starting point. The function takes the input
+as a list with info about the steps (e.g. step_list).
+
+**staircase one step** *(was stair_1step)* can take on step forward or
+back. The function takes an input as a list of info about steps (e.g.
+step_list) and a boolean that says go forward 1 step or go back one
+step.

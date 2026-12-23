@@ -1,0 +1,230 @@
+# Fractions
+
+These blocks are in the Fractions category of numbers_v13.xml (the next
+sections describe separate, older libraries). A fraction can be typed as
+text, such as 3/4, or given as a list (numerator, denominator).
+fractions examples \[1 to 16\] shows each one.
+
+draw fraction \[3/4\] shape \[circle\] unit pieces \[✓\] (was
+DrawFraction) draws circles cut into equal pieces with the pieces of the
+fraction shaded, and writes the fraction. An improper fraction draws
+whole circles and then the rest, with its fraction under the middle. The
+pieces are shaded clockwise from 12 o\'clock. Untick unit pieces to hide
+the cuts. at (a position list; empty = where the sprite is), shape
+(circle, bar or square: what one whole looks like), unit length/radius
+(40: the radius of a circle, the length of one whole bar or the side of
+a square), label (writes on each piece its fraction, decimal, % or, on
+circles only, angle; none writes nothing), caption (untick to draw the
+picture only), size (of the caption, 20), show result (adds = and the
+answer to the caption) and clear stage are the other inputs. Type more
+than one fraction to show a sum, difference, product or quotient, as
+below.
+
+## Adding and subtracting fractions
+
+Type the parts with + and − between them, as many as you like: 1/2 + 1/4
+− 1/8. Each part follows the one before it around the circles, starting
+at 12 o\'clock, in its own colour (orange, blue, green, purple, yellow)
+and with its own cuts. A part taken away is greyed from the end of what
+is shaded. The fraction is written under the circles with each part in
+its colour.
+
+The empty part of the last circle is cut only when every part fits into
+the largest denominator: 1/2 + 1/4 leaves one quarter, but 1/3 + 1/4
+leaves the rest uncut, because there is no common piece yet. A mixed
+number such as 2 1/3 and an improper fraction such as 7/3 show thirds in
+every circle; a whole number is an uncut circle.
+
+![](images/v24/media/v2image43.png){width="3.6in" height="2.7in"}
+
+![](images/v24/media/v2image44.png){width="3.6in" height="2.7in"}
+
+## Multiplying fractions
+
+Type x, \* or × between two numbers; the label always shows ×. a × b
+means a of b: the first number acts on the second.
+
+**Whole number × fraction.** 4 x 1/3 is four copies of 1/3 laid one
+after another, each copy in its own colour. Thin lines cut the pieces
+and thick lines show where a copy ends.
+
+**Fraction × fraction.** Each shape shows 3/4 of 2/3 in its own way.
+Circle: 2/3 is shaded dull, each third is cut into 4 and 3 of each are
+bright, so 6 of the 12 pieces. Square: 2/3 is shaded in upright strips
+(light orange) and 3/4 in rows (light blue); the answer is the purple
+overlap, 6 of the 12 cells. Bar: the top row is 2/3 of the bar; the row
+below is 3/4 of that piece, lined up under it; a number line in twelfths
+underneath shows where the answer ends, with a red dashed line down to
+6/12.
+
+![](images/v24/media/v2image45.png){width="3.6in" height="2.7in"}
+
+**Mixed numbers.** Either number, or both, can be a mixed number or an
+improper fraction. When the first number is more than 1, the picture is
+copies: 1 1/2 × 2/3 is one 2/3 (orange) and then half of another 2/3
+(blue), with thick lines where each copy ends; on a bar the number line
+under the rows reads the answer, and on circles the pieces are counted.
+On a square the grid is made of whole squares with thick lines at every
+1: 1 1/2 × 2 1/3 is 2 1/3 wide and 1 1/2 high, and the purple area is
+the answer, 21/6. When the second number is more than 1, its picture
+simply crosses 1 (2/3 × 1 1/2). If the picture does not fit the stage,
+it is made smaller and a message gives the size used for 2 seconds.
+
+![](images/v24/media/v2image46.png){width="3.6in" height="2.7in"}
+
+![](images/v24/media/v2image47.png){width="6.2in"
+height="1.7236876640419947in"}
+
+**Splitting a fraction.** Multiplying by n/n, with the n/n first, cuts
+every piece into n: 3/3 x 3/4 cuts each quarter into 3 and keeps them
+all, so 3/4 = 9/12.
+
+## Dividing fractions
+
+Put a space on each side of / to divide, or use ÷: 1/3 / 1/4, 1/3 / 4, 1
+1/2 / 1/4. Without spaces, / is the line of a fraction, so 1/3/1/4 gives
+the message put spaces around / to divide. The label always shows ÷.
+
+**÷ a fraction: how many fit?** Copies of the divisor are laid around
+the circles, each in its own colour and numbered 1, 2, 3, .... When the
+last copy only partly fits, the part that fits is coloured and labelled
+with how much of a copy it is (1/2), and the rest of that copy is faint.
+3/4 / 1/2: one half fits, then half of another, so 1 1/2.
+
+**÷ a whole number: sharing.** The fraction is shaded dull and cut into
+that many equal shares; the first share is bright and labelled with its
+size. 1/3 / 4 = 1/12. A label too big for its piece is written just
+outside the circle with a short line to the piece.
+
+![](images/v24/media/v2image48.png){width="3.6in" height="2.7in"}
+
+Messages: × and ÷ work between two numbers only and not together with +
+or − (no order of operations yet); a denominator or a divisor of 0 gives
+a message and nothing is drawn.
+
+## Dividing fractions: the idli plate (numbers_v16.xml)
+
+The idli plate model asks how much idli fills one plate. 3/4 ÷ 4/5
+means: 3/4 of an idli is put on 4/5 of a plate; how much fills the whole
+plate? The idli is a circle and the plate a square cut into strips.
+Choose shape idli plate in draw fraction (for a division only; anything
+else is drawn as circles), or use the idli plate block for steps.
+
+idli plate \[3/4 ÷ 4/5\] step \[auto\] pause \[1.5\] secs at \[ \] clear
+stage \[✓\] (hidden in numbers_v18.xml: draw fraction \[3/4 ÷ 4/5\]
+shape \[idli plate\] draws it, and piece at, move piece and turn piece
+work on its pieces when their pieces input is left empty) step 0 is the
+question: 3/4 of an idli and the plate with 4 of its 5 strips marked. 1:
+each quarter is cut into 4, so 12 pieces of 1/16, 3 for each part. 2:
+the pieces slide onto the 4 parts: each gets 3/16 (3/4 ÷ 4). 3: the
+whole plate has 5 parts, so the 5th needs 3/16 too, drawn faded. 4: all
+the pieces slide back together: 5 × 3/16 = 15/16 of an idli. So dividing
+by 4/5 is dividing by 4 and multiplying by 5. auto plays every step; a
+number plays that step only. Any a/b ÷ c/d with c/d at most one plate
+works (each 1/b is cut into c), up to 3 idlis. Reports the number of
+steps (4), the answer and the list of pieces.
+
+![](images/v24/media/v2image49.png){width="6.2in"
+height="6.635536964129484in"}
+
+**Moving the pieces.** Everything the idli plate draws is in item pieces
+of what it reports: the plate, the texts and each idli piece (wedge, tip
+x, tip y, radius, direction, angle, faded, shade). piece at x \[ \] y \[
+\] in \[pieces\] reports the number of the piece at that point (0 for
+none); move piece \[i\] of \[pieces\] to x \[ \] y \[ \] puts the middle
+of that piece there and redraws the list; turn piece \[i\] of \[pieces\]
+by \[180\] degrees turns it about its middle. With mouse x, mouse y and
+mouse down? a project can let learners drag the pieces themselves
+(fractions example 18). The last picture above shows a piece moved off
+the plate and turned.
+
+## Caption and result
+
+Untick caption to draw only the picture, for example to let learners
+write the fraction themselves. Tick show result to add = and the answer,
+written the way the picture shows it and not simplified: 1/3 + 1/4 =
+7/12 (using the lowest common multiple of the denominators), 3/4 × 2/3 =
+6/12, 3/4 ÷ 1/2 = 1 1/2. The last picture has caption unticked.
+
+![](images/v24/media/v2image50.png){width="6.2in"
+height="1.8747298775153105in"}
+
+## Fraction bars and the fraction number line
+
+With shape bar, each whole is a bar as long as unit length (try 200),
+and the wholes are laid end to end. Everything the circles show works on
+bars too: parts of a sum in their own colours, a part taken away in
+grey, copies for multiplying, and how many fit or sharing for dividing.
+The uncovered rest of the last whole is a faint outline with faint cuts,
+not coloured, so 7/4 shows one full bar and three quarters of the next.
+
+With shape square, each whole is a square with side unit length, cut
+into upright strips, and the wholes stand side by side. Sums,
+differences, copies and dividing work as on bars; labels can be
+fraction, decimal or %. Angle labels are for circles only: on a bar or
+square they give a 2-second message.
+
+![](images/v24/media/v2image51.png){width="4.0in"
+height="3.47632217847769in"}
+
+draw fraction number line from \[0\] to \[2\] split into \[4\] unit
+length \[200\] labels \[numbers\] draws a number line from one whole
+number to another (negatives allowed) with every whole split into equal
+parts. Give it the same unit length and the same x as the bars and the
+1s line up, so a strip sits over its point on the line. labels: numbers
+writes only the whole numbers; fractions writes every mark as a fraction
+(5/4); mixed fractions as 1 1/4; decimals as 1.25; % as 125%. A range
+too long for the stage at that unit length gives a 2-second message.
+
+![](images/v24/media/v2image52.png){width="3.6in" height="2.7in"}
+
+![](images/v24/media/v2image53.png){width="3.6in" height="2.7in"}
+
+## Labels on each piece
+
+label writes on every piece of a circle or bar what it is worth:
+fraction (1/4), decimal (0.25), % (25%) or, on circles, angle (90°).
+Text that does not fit a narrow piece is made smaller, and left out if
+it would be too small to read. none writes nothing, for when learners
+should work it out.
+
+![](images/v24/media/v2image54.png){width="3.6in" height="2.7in"}
+
+draw equivalent fractions \[3/4\] how many \[5\] (was
+DrawEquivalentFractions) draws the fraction and the fractions you get by
+multiplying the top and bottom by 2, 3, ... side by side, gap pixels
+apart.
+
+![](images/v24/media/v2image55.png){width="3.6in" height="2.7in"}
+
+**write fraction (before numbers_v17.xml).** is now part of write math:
+type 3/4 for a fraction, 1/2 / 3/4 with spaces for ÷, and {33x24}/7 for
+a longer top. write simplifying steps and write equivalent fractions
+write through write math.
+
+![](images/v24/media/v2image56.png){width="3.6in" height="2.7in"}
+
+write simplifying steps \[24/36\] (was write minimize fraction) writes
+24/36 = 12/18 = 6/9 = 2/3, dividing by the smallest common factor each
+time (tens first).
+
+write equivalent fractions \[7/23\] how many \[6\] writes the fraction =
+the fraction times 2 = times 3, and so on, starting where the sprite is.
+
+next equivalent fraction \[3/4\] reports the next equivalent fraction:
+it finds the simplest form (the core) and multiplies it by one more. 3/4
+→ 6/8 → 9/12 → 12/16; 2/4 gives 3/6 because its core is 1/2. Give text
+(3/4) or a list (3, 4) and you get back the same kind. Fractions example
+12 draws 3/3 x 3/4 and then three next equivalent fractions.
+
+![](images/v24/media/v2image57.png){width="3.6in" height="2.7in"}
+
+simplify once (was lower fraction) and simplest form (was lowest
+fraction) report the next simpler fraction and the simplest one; tick
+write to write it too. Type the fraction (24/36 gives 12/18 and 2/3) or
+give a list; you get back the same kind.
+
+HCF of \[12\] \[18\] (was gcd) reports the highest common factor, also
+called the greatest common divisor. LCM of (was lcm) reports the lowest
+common multiple, and smallest common factor of (was smallestFactor) the
+smallest factor both numbers share, taking 10, 100, ... first.

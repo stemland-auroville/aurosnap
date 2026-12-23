@@ -1,0 +1,120 @@
+# Number grids and blocks
+
+**draw number grid** *(was draw_number_grid)* block will draw the visual
+representation of the multiplication of two given two-digit numbers. As
+you see below, one side of the rectangle is 32x44 The ones strips are at
+least 8 pixels wide so they can be seen at small scales; give at a list
+x, y or leave it empty to start where the sprite is. Hidden in
+numbers_v21.xml: the new draw number grid below replaces it.
+
+## draw number grid (numbers_v21.xml)
+
+draw number grid \[23 x 46\] labels \[✓\] step \[all ▾\] scale \[1\] at
+\[ \] clear stage \[✓\] multiplies two numbers from 1 to 99, typed as
+one expression: 23 x 46, 23 × 46, 23\*46 or 7 x 46 all work. It draws
+the number grid with 23 across and 46 down: the hundreds green, the two
+strips of tens blue and the ones orange, with white lines every 10.
+Arrows along the top and the left side show the tens and ones of each
+number (20 and 3, 40 and 6).
+
+step builds the picture up: 0 draws the grid and its arrows; h labels
+the hundreds (800); ht adds the tens (120 and 120); hto adds the ones
+(18). long writes the working in long form at the top left: 23 × 46 =
+(20 + 3) × (40 + 6), then the four products 20 × 40 + 3 × 40 + 20 × 6 +
+3 × 6, under each its value, and then 920 + 138. all adds the column
+multiplication: 23 over × 46 with the carried 1, the rows 138 (= 23 × 6)
+and + 920 (= 23 × 40) and the answer 1058. Brackets under 920 and 138
+point to their rows, and dashed arrows run from each label on the grid
+to the row it is added into.
+
+Every digit is coloured by its place (thousands purple, hundreds green,
+tens blue, ones orange). A count of tens stays blue until it is added
+up: 120 is 12 tens, so 12 is blue and the 0 orange; 18 is 18 ones, all
+orange. With one-digit numbers there is less to show: 7 x 46 has no
+hundreds, and its working is 7 × (40 + 6) = 280 + 42. labels unticked
+leaves the grid without labels. scale makes the grid bigger or smaller
+(1 fits it beside the working). at is the top left of the working, a
+list x, y; empty is the top left of the stage. Other input gives the
+message type two numbers from 1 to 99, like 23 x 46. natural number
+examples 11 shows it.
+
+![](images/v24/media/v2image5.png){width="4.2in" height="3.15in"}
+
+![](images/v24/media/v2image6.png){width="6.2in"
+height="1.5081080489938758in"}
+
+![](images/v24/media/v2image7.png){width="4.2in" height="3.15in"}
+
+![](images/v24/media/image68.png){width="5.364583333333333in"
+height="0.7916666666666666in"}
+
+![](images/v24/media/image21.png){width="3.4791666666666665in"
+height="2.03125in"}.
+
+The height is 3 tens and 2 ones and the breath is 4 tens and 4 ones.
+When these are multiplied as with Dienes blocks physically you get 4
+products tensxtens=hundreds two sets corresponding to tensxones and
+onesxtens that gives tens and onesxones=ones. The result is the total of
+these. The greens are hundreds, blues are tens and the yellows are ones
+as it is done with Dienes blocks physically. The default scale= 0.6 and
+allows larger numbers to fit, but this can be changed for smaller
+numbers to fit the screen size.
+
+**draw blocks** *(was draw_blocks)* This block helps to draw the above
+picture. For example, to draw grid of hundreds it requires the length
+and breadth of the core block (rectangle is ok), number of rows and
+columns, and the coordinates (x, y) of where it should start. In
+fillcolor it takes the RGBA (RGB values and transparency) or RGBA of a
+color picked. Hidden in numbers_v18.xml.
+
+![](images/v24/media/image18.png){width="6.267716535433071in"
+height="0.8888888888888888in"}
+
+![](images/v24/media/image64.png){width="2.1770833333333335in"
+height="1.1458333333333333in"}
+
+integer tokens at can be used to treat integers as tokens. Again these
+are objects and we can manipulate them e.g. create animations, delete
+them, etc. It has two inputs one - the position where you want to create
+the token, two - the value of the token (positive or negative number).
+Hidden in numbers_v18.xml: show integers draws the tokens. From
+numbers_v13.xml the tokens look like Othello pieces: red with + for
+positive, black with − for negative, and a faded red-on-black pair with
+0 for a zero. The pictures below show the older look.
+
+![](images/v24/media/image35.png){width="6.267716535433071in"
+height="0.7777777777777778in"}
+
+![](images/v24/media/image4.png){width="4.5625in"
+height="1.0520833333333333in"}
+
+There is also another function **integer tokens at ... zeros** *(was
+integer_token w 0)* which can show integer tokens along with a number of
+zeros.
+
+![](images/v24/media/image39.png){width="6.267716535433071in"
+height="0.8055555555555556in"}
+
+This creates 4 zeros and two negatives.
+
+![](images/v24/media/image8.png){width="2.1666666666666665in"
+height="0.3958333333333333in"}
+
+The example gives an animation that combines this knowledge together.
+See if you can understand the script. It picks a location original xy as
+(o_xy) as (-100,100)
+
+Then it places -6 tokens, next 40 points below 4 positive tokens, it
+then uses the clones to raise the 4 positive tokens to merge with the -6
+tokens. Then it deletes all the tokens and creates 4 zero tokens and -2
+tokens next to it creating an animation of adding integers.
+
+![](images/v24/media/image70.png){width="6.267716535433071in"
+height="6.152777777777778in"}
+
+Check the animation when you run the example.
+
+Retired in numbers_v13.xml: integer number line, integer go to and
+integer jump below are no longer in the library. show integers (after
+this part) draws integers on a number line, step by step. The
+description is kept for older projects.

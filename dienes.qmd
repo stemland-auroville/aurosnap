@@ -1,0 +1,167 @@
+# Dienes blocks
+
+![](images/v24/media/image46.png){width="6.267716535433071in"
+height="5.208333333333333in"}
+
+![](images/v24/media/image22.png){width="2.5208333333333335in"
+height="0.22916666666666666in"} Can be used to explore the different
+functionality and copy from to start a project with a specific
+high-level function. In numbers_v16.xml the examples are split by block:
+dienes examples 1 to 9, integer examples 1 to 10, AP examples 1 to 7,
+show factors examples 1 to 11, show divisibility examples 1 to 5 and
+number grid examples 1 to 3 (each block is also in the scripts area).
+
+show dienes *(was show_dines_number)*This block uses clones to represent
+the numbers visually from thousands, hundreds, tens and ones. The below
+picture shows 1104 - a thousand, a hundred and 4 ones, it is the number
+given in the above block and size can also be changed to the user
+preference. This block returns the list of clones that are used to show
+the number. The clones list is later used to delete the specific clones.
+
+In numbers_v13.xml the pieces are drawn, all to one scale: a thousand is
+a purple cube, a hundred is a green flat layer of that cube, a ten is a
+blue rod lying flat and a one is an orange cube. The groups stand in one
+row in the order the number is written, and each digit is written under
+its group in the same colour. Hundreds stack up as layers and light grid
+lines show every cube, so the pieces can be counted (the dark outlines
+in the pictures were dropped in numbers_v14.xml).
+
+In numbers_v13.xml the block is show dienes \[444\] step \[auto\] unit
+\[20\] at \[ \] clear stage \[ \]. Type a number to see it in one row.
+The inputs are unit (30 is the old size; 0 makes the picture as big as
+fits), at (the left end of the first floor line, as a list x, y; empty
+means where the sprite is) and clear stage. If the picture does not fit,
+it is made smaller and a message gives the unit used for 2 seconds.
+Typing two numbers is described in Dienes blocks: numbers and
+expressions.
+
+![](images/v24/media/v2image1.png){width="4.2in" height="3.15in"}
+
+The pictures below show the earlier version of this block, which used
+stored pictures of the pieces.
+
+![](images/v24/media/image15.png){width="2.0319695975503063in"
+height="1.0159853455818022in"}
+
+The example in the usage shows creating and deleting the clones (after 1
+second).
+
+![](images/v24/media/image28.png){width="5.505208880139983in"
+height="2.2953608923884516in"}
+
+In the example above, show dienes (a reporter function) - not only
+creates the number, but also returns the clones into the variable clones
+(or any name you choose).
+
+A loop is used a second later to delete all the clones.
+
+A more interesting example is also given when a hundred is converted
+into 10-tens (say unbundling for subtraction). In numbers_v13.xml show
+dienes does this by itself when taking away needs it: the hundred lifts
+off, moves over the tens and becomes ten tens (see the next part).
+
+![](images/v24/media/image52.png){width="6.072916666666667in"
+height="2.15625in"}
+
+Here is what the result looks like:
+
+![](images/v24/media/image60.png){width="3.8854166666666665in"
+height="2.4479166666666665in"}
+
+## Dienes blocks: numbers and expressions
+
+Type two whole numbers into show dienes: a + b, or a - b where the first
+is the bigger one (up to 9999). The working is shown in three rows, as
+on paper: the first number, the second number and the answer. The
+written working stands on the right in the same colours: thousands
+purple, hundreds green, tens blue, ones orange.
+
+**Column by column.** The answer is built from the ones. In taking away,
+when a column has too few pieces, a piece of the next column lifts off,
+moves over and becomes ten (cascading through zeros, as in 3000 − 444);
+the old digits are struck through in red and the new ones written above
+(3 14). The pieces left after taking away move down into the answer row.
+In adding, the pieces of both rows move down; ten of a kind bundle into
+one of the next size, which waits on top of the next column as a carry
+(+1). Pieces already used stay as faint outlines, so the working can be
+read.
+
+**Steps.** step 0 shows the question: the two numbers, with the answer
+row empty; it reports the number of steps (columns) and the answer. step
+auto does every column. step 1, 2, 3 or 4 does that column only, ones
+first: calling it again with the same two numbers and the next step
+carries on from where it was, so a script can step through (444 - 253
+has three steps). A column whose earlier columns are not on the stage
+yet is drawn up to the column before first. The sets are kept in the
+global variable dienes sets (visible in the Variables palette); a set
+whose blocks were deleted, for example by the red stop sign, is dropped,
+so show dienes starts again cleanly.
+
+![](images/v24/media/v2image2.png){width="6.2in"
+height="1.6439391951006124in"}
+
+**The estimate way.** Take away the parts yourself, each time from the
+answer: 444 - 200 gives 244, then 244 - 50, then 194 - 3 (dienes
+examples 7).
+
+**What it reports.** A list of pairs. item \[result\] of it is the
+number in the answer row so far (the number itself when one number is
+typed); item \[thousands\], \[hundreds\], \[tens\] or \[ones\] of it is
+the list of those blocks, so a script can count, check or move them.
+
+**Several sets and reuse.** Each call draws at its own position, so two
+numbers can stand side by side. clear stage clears drawings and old
+blocks, except a set whose answer is the first number of the new
+expression: that set is reused, and its answer moves up to become the
+first row. 191 + 20 after 444 - 253 carries on with the same blocks.
+
+![](images/v24/media/v2image3.png){width="4.6in"
+height="2.4393930446194227in"}
+
+## Dienes division (numbers_v24.xml)
+
+Type a / b (or a ÷ b) into show dienes: a is a whole number up to 9999
+and b is the number of people, from 1 to 99. The blocks of a are shared
+place by place from the largest. A place that cannot be shared by b is
+unbundled into the next smaller place (1 thousand becomes 10 hundreds).
+Each person gets the same number of blocks; what is left is unbundled
+again, and the last leftover stays as the remainder. Only one person's
+share is drawn, in the box below, with a row of dots for the people. The
+written side on the right is \\sh{a/b}{step}, the same long division as
+in write math; its rows build up, nothing is hidden. step 0 shows the
+question, 1, 2, 3 and 4 show that step (one for each digit of a), auto
+goes through them with a 1-second pause. The stage is cleared before
+each step; at is the top left of the picture. It reports answer,
+remainder and number of steps.
+
+![](images/v24/media/v2image4.png){width="6.2in" height="4.65in"}
+
+Messages: two numbers only, with + or -; whole numbers from 0 to 9999;
+the first number must be the bigger one to take away; the answer must be
+9999 or less.
+
+The older move blocks (unbundle one from, bundle ten in, take away \[n\]
+from \[column\], take away \[n\], add \[n\] to \[column\], simplify
+dienes, is simplified, dienes digits, show subtraction, show addition,
+clone in \[list\] with costume and show dienes number) were removed in
+numbers_v13.xml: show dienes does all of this by itself.
+
+show decimal *(was show3decdigits)* which takes as an input a number
+with 3 digits after the decimal point and shows it on a number line. In
+the example shown we look at 2.547. Leave at empty to start where the
+sprite is, or give it a list x, y; length and size set the width of the
+lines and the size of the numbers. The lines joining one number line to
+the next are grey.
+
+![](images/v24/media/image10.png){width="2.7645297462817147in"
+height="1.150275590551181in"}![](images/v24/media/image69.png){width="2.8333333333333335in"
+height="2.120833333333333in"}
+
+For 2.5, split length between 2 and 3 in 10 pieces, 2.5 is at the fifth
+division.
+
+For 2.54, zoom in and split the length between 2.5 and 2.6 in 10 pieces,
+2.54 is at the fourth division.
+
+For 2.547, zoom in and split the length between 2.54 and 2.55 in 10
+pieces, 2.547 is at the seventh division.

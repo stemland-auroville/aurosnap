@@ -1,0 +1,43 @@
+project:
+  type: book
+
+book:
+  title: "Auro Snap"
+  author: "Sanjeev Ranganathan"
+  date: "2026-12-23"
+  date-format: "D MMMM YYYY"
+  chapters:
+    - index.qmd
+    - part: "Numbers and patterns"
+      chapters:
+        - dienes.qmd
+        - number-grid.qmd
+        - integers.qmd
+        - patterns.qmd
+        - factors.qmd
+        - write-math.qmd
+    - part: "Fractions"
+      chapters:
+        - fractions.qmd
+        - fraction-library.qmd
+    - part: "Geometry"
+      chapters:
+        - circles.qmd
+        - triangles.qmd
+        - angles.qmd
+    - part: "Tools"
+      chapters:
+        - sensing.qmd
+    - references.qmd
+  appendices:
+    - version-history.qmd
+
+bibliography: references.bib
+
+format:
+  html:
+    theme:
+      - cosmo
+      - brand
+  pdf:
+    documentclass: scrreprt

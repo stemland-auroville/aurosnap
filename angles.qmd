@@ -1,0 +1,149 @@
+# Arc length and angles
+
+## Additional Functions under Pen
+
+![](images/v24/media/image53.png){width="4.859375546806649in"
+height="0.34709864391951006in"}
+
+This function is listed under Pen and Shows Angle in Degrees as the
+original definition of arc length as a ratio of perimeter divided into
+360 parts and how many pieces are covered across many circles. The first
+input is the angle in degrees, the second input is the inner radius, the
+third input is the step in radius after the first circle and the fourth
+input is the number of circles.
+
+This script does not need any other code and can be run directly to give
+
+![](images/v24/media/image31.png){width="3.013034776902887in"
+height="2.9840627734033247in"}
+
+![](images/v24/media/image61.png){width="4.703125546806649in"
+height="0.3515627734033246in"}
+
+This function is listed under Pen and Shows Angle in Radians as the
+original definition of arc length as a ratio of radius and how many
+pieces are covered across many circles. The first input is the angle in
+radian, the second input is the inner radius, the third input is the
+step in radius after the first circle and the fourth input is the number
+of circles.
+
+This script does not need any other code and can be run directly to give
+the picture. In addition it marks wherever it crosses radius. So for 1.5
+radius it marks where it reaches 1 radian (arc length=radius) and then
+the remaining 0.5 radius.
+
+![](images/v24/media/image62.png){width="2.744792213473316in"
+height="2.66244750656168in"}
+
+## ArcLengthAngle blocks
+
+## Angle Definition
+
+Formal/Faith based maths in the Xth class textbook defines an angle as:
+
+*'the figure formed when two straight lines meet at a common point, also
+called the vertex, and the space between those lines represents the
+measure of the angle; essentially, it\'s the \"corner\" created by two
+intersecting lines.'*
+
+The space between two lines - that does not seem so specific does it?
+But, when two lines intersect they create a minimum of four angles taken
+as adjacent pairs. What exactly is one angle then? 
+
+Normal/fact based mathematics uses the old definition of an angle is
+actually based on circles not lines. 
+
+An angle is the **ratio of the length of an arc to its perimeter** (in
+**degree** - with the perimeter divided into 360 pieces), or the **ratio
+of the length of the arc to its radius (**in **radian)**. 
+
+![](images/v24/media/image9.png){width="3.59375in"
+height="3.4791666666666665in"}
+
+Let us illustrate degree with an example. Take a circle and cut it into
+360 parts, what will half the circle correspond to? 180 parts.
+
+How about 1/6th of the circle? 360/6=60 parts. 
+
+Take a larger concentric circle again of 360 parts. The parts are of
+course spaced out as the circle perimeter is bigger. Take 1/6th of the
+larger circle. How many parts will it have? 60 parts again. 
+
+These two arc lengths corresponding to the appropriate circles are
+shown. The number of parts the arc length covers is a ratio of the whole
+circle (being 360 parts) and is the degree. 
+
+You can see the points representing the 60 parts of different concentric
+(with same center) circles all fall on a line and this is why an angle
+is considered to be an intersection of lines. Even with the formal
+definition of the angle when it is drawn with two straight line an arc
+is drawn between the lines indicating the original definition of the
+angle.
+
+The base image of 360 pieces in a circle is available in Snap! in [[this
+project]{.underline}](https://snap.berkeley.edu/snap/snap.html#present:Username=sanjeevranganathan&ProjectName=ArcLengthAngle). 
+Let us look at three functions in that project. 
+
+The first function is **DrawCircle** which draws the reference frame
+below. This function takes inputs as the **small tick** step, **big
+tick** step and **radius** of the circle as inputs and draws these
+pieces for you. It uses the **current location** before the function as
+**center of the circle**. The **ShowValue** when turned on displays
+value of the big ticks**.**
+
+![](images/v24/media/image33.png){width="4.395833333333333in"
+height="1.1458333333333333in"}.![](images/v24/media/image2.png){width="1.3729571303587051in"
+height="1.3651115485564305in"}
+
+The second function **DrawArc** allows you to draw an **arc of a given
+length** in a circle of a **given radius**. It also writes out the
+length of the arc next to the arc length in the same color as that
+picked for the arc.
+
+![](images/v24/media/image12.png){width="3.3229166666666665in"
+height="1.46875in"}
+![](images/v24/media/image56.png){width="1.59876968503937in"
+height="1.5804965004374454in"}
+
+Let's go back to measuring arc lengths. Take various radius and see if
+you can guess the length of the arc that goes all round the circle i.e.
+the perimeter. You can see that as the circle grows the length of the
+perimeter also scales proportionally. As an approximation it helps to
+remember that a diameter of 7 gives a perimeter of approximately 22 (a
+ratio accurate to two places of decimal \~ 3.14). 
+
+All circles are similar, so using the rule of three (proportional)  we
+can easily estimate the approximate perimeter of any circle say for a
+radius of 100 or diameter of 200 → (7,22,200,?)
+
+$\frac{22 \times 200}{7} \approx 628.57$
+
+Similarly, we can estimate the diameter (and hence radius) given a
+perimeter, say for a circle with a perimeter of 360 we can find the
+diameter. Appling the rule of three (proportional)
+
+(22, 7, 360,?)
+
+$\frac{360 \times 7}{22} \approx 114.54$
+
+For an arc length the same as the e.g. arc length=100, radius=100 or arc
+length=150 for radius=150, you see the angle is always around 58 degrees
+(1 radian) for different values of radius.
+
+If you don't have a sense of the arc length with a radius so far, you
+can get a sense of it using the third function the **DrawAngle** which
+takes and **angle** and a given **radius** and shows you the **arc
+length** you would get.
+
+![](images/v24/media/image73.png){width="3.1666666666666665in"
+height="1.5416666666666667in"}
+![](images/v24/media/image76.png){width="1.875in"
+height="1.8854166666666667in"}
+
+As the arc length and the angle scale. You can use the rule of three to
+get any other angle you want e.g. for angle 100 the radius 100 circle
+will give (70,122,100,?)
+
+This gives 
+
+$\frac{122 \times 100}{70}\sim 174$

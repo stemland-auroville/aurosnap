@@ -1,0 +1,51 @@
+# Circle library
+
+Circle Library: circle_perimeter.xml
+
+Loading this library provides a way to work with perimeter of a circles
+
+![](images/v24/media/image77.png){width="6.268055555555556in"
+height="3.4340277777777777in"}
+
+![](images/v24/media/image80.png){width="3.5213243657042868in"
+height="0.4375612423447069in"}
+
+The block **circle** **perimeter** requires **radius**, the user has to
+provide a number, could be at least greater than 30 so the circle is
+visible bigger. For the given **radius**, it draws the circle on the
+centre of the output screen and it returns the perimeter of the circle
+for the given **radius.** The centre is the current location.
+
+![](images/v24/media/image74.png){width="1.8440069991251093in"
+height="1.8440069991251093in"}
+
+![](images/v24/media/image40.png){width="5.646621828521435in"
+height="0.4375612423447069in"}
+
+**"shape out circle"** is the block that draws the polygon of given
+number of **sides** outside the circle of a given radius. A circle drawn
+with the same **radius** will be inside this shape giving a high bound
+for the perimeter. "**start**\_**angle**" decides in which direction the
+polygon should start drawing, it can be given from 0 to 360. This block
+returns the perimeter of the polygon. The centre is the current
+location.
+
+![](images/v24/media/image51.png){width="1.8440069991251093in"
+height="1.989861111111111in"}
+
+![](images/v24/media/image57.png){width="5.417422353455818in"
+height="0.45839676290463693in"}
+
+**" shape in circle"** draws a polygon inside the circle of a given
+**radius**. This block also requires number of **sides. start_angle** is
+the same as shape out circle**.** This also returns the perimeter of the
+inner polygon as a lower value than the circle perimeter. The centre is
+the current location.
+
+![A screenshot of a cellphone AI-generated content may be
+incorrect.](images/v24/media/image43.png){width="1.6252263779527558in"
+height="2.1148786089238847in"}\
+The user can change pen color before the using the blocks to see the
+drawings in different color. As you can see the perimeters are all
+larger values, because of the radius is 50. If its needed scale the
+radius by 10 to get the perimeter in smaller numbers.

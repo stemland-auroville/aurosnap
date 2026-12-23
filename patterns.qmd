@@ -1,0 +1,182 @@
+# Proofs, progressions and divisibility
+
+## show Yuktibhasha proof (numbers_v20.xml)
+
+show Yuktibhasha proof a \[3\] b \[2\] step \[auto\] pause \[1\] secs at
+\[ \] clear stage \[✓\] shows the Yuktibhasha proof that c² = a² + b²
+for a right triangle with sides a and b. On top it draws the squares a²
+(blue), b² (green) and c² (yellow). Below, a² and b² stand side by side
+and are cut from the point b along the bottom. The triangle on the left
+(sides b and a) slides up and right; the triangle on the right (sides a
+and b) slides up and left. Their paths cross, and they land on top so
+that the shape is the tilted square c² on the two cuts. The small
+triangle on the right carries c = √(a² + b²) and c² = a² + b², written
+with write math. step 0 only reports; 1 draws the squares on top; 2 adds
+a² and b² with the two triangles; 3 slides the left triangle; 4 slides
+the right one and adds the labels; auto does them all. The sliding
+triangles are copies made with pen trails and stamped where they land,
+so the finished picture is all on the stage: right-click the stage and
+choose pic... to save it for a book. Sliding needs clear stage ticked;
+without it the triangles are drawn in place. It reports c and the number
+of steps.
+
+![](images/v24/media/v2image10.png){width="3.6in" height="2.7in"}
+
+## show staircase (numbers_v18.xml)
+
+show staircase \[3 \* 5\] on stair \[0\] at \[ \] clear stage \[✓\]
+replaces make staircase, staircase go to and staircase one step. It
+draws a wooden staircase in 3D for a product. The first number is the
+step: 3 goes up 3 on every stair going forward; -4 goes down 4 going
+forward, so going backward it goes up. The second number says how many
+stairs there are at least on each side of the centre, stair 0, a broad
+landing; each stair shows its value. on stair puts the sprite that runs
+the block on a stair, in its own costume: 0 the centre, 1, 2, 3 forward,
+-1, -2 backward. The value there is the stair times the step (stair 5 of
+3 \* 5 is 15), and the block reports it. With clear stage off and the
+same product it only moves the sprite, so a game can call it again and
+again, for example with the arrow keys changing the stair.
+
+![](images/v24/media/v2image11.png){width="3.6in" height="2.7in"}
+
+All this is put together in the example below to show making a stair,
+going to zero, and then taking two steps. You can make the step_list a
+global variable in your program and allow for mapping it to the right or
+left arrow keys to create a game that demonstrates integer
+multiplication. Your example program also has some similar features.
+
+![](images/v24/media/image47.png){width="6.267716535433071in"
+height="3.0277777777777777in"}
+
+![](images/v24/media/image16.png){width="3.4739588801399823in"
+height="2.6163702974628174in"}
+
+## Arithmetic progressions: the ladder and its sum
+
+An arithmetic progression (AP) starts at a number and adds the same
+difference each time: 2, 5, 8, 11, 14 starts at 2 with difference 3.
+Drawn as bars side by side it is a ladder, each step one difference
+higher. A copy of the ladder turned upside down fits on top of it, and
+the two together make a rectangle: as wide as the number of terms, n,
+and as high as first + last. The ladder is half of that rectangle, so
+the sum is n × (first + last) ÷ 2.
+
+AP first \[3\] difference \[1\] terms \[19\] of \[whole numbers\]
+reports the AP as a list of its terms. of is whole numbers, integers or
+fractions; a fraction is typed as 1/2 and its terms come back as text
+such as 3/2. Leave first, difference or terms empty and that one is
+chosen at random for the kind asked (terms from 5 to 12), so a class can
+practise with new ones. Up to 100 terms.
+
+show AP ladder \[list\] at \[ \] clear stage \[✓\] (hidden in
+numbers_v18.xml: show AP sum with step 0 draws the ladder) draws the
+list as a ladder of bars on a floor line, each bar labelled with its
+term and the first step marked with the difference (+3). Negative terms
+hang below the floor, to scale. at is the top left of the picture as a
+list x, y; empty means the top left of the stage.
+
+show AP sum \[list\] step \[auto\] pause \[1.5\] secs at \[ \] clear
+stage \[✓\] shows the sum. step 0 is the question: the ladder. Then 1: a
+copy turned upside down beside it. 2: the copy on top of the ladder
+makes the rectangle, with measurement arrows for its width (n = 5) and
+its height (2 + 14 = 16). 3: Sum = n × (first + last) ÷ 2. 4: the
+numbers put in, over 2. 5: the 2 cancels against n or first + last,
+struck through in red. 6: the result. auto shows the steps one after
+another, waiting pause seconds between them; 1 to 6 shows that step
+only. From numbers_v16.xml it is a reporter: item number of steps of it
+is 6 and item sum of it is the sum. (The pictures below are numbered 1
+to 7, the old numbering: picture 1 is step 0.)
+
+![](images/v24/media/v2image12.png){width="6.2in"
+height="1.4374857830271217in"}
+
+![](images/v24/media/v2image13.png){width="3.4in"
+height="3.156385608048994in"}
+
+**Long and big APs.** With more than 12 terms the ladder shows the first
+5 terms, three dots and the last 5; n still counts all of them. Strips
+are at most 30 pixels wide, so a short AP is not stretched. When the
+terms are big compared with the difference (100, 103, ..., 136) the bars
+are cut near the floor with a white zigzag, so the steps can still be
+seen and the working fits below (AP examples 6).
+
+**Negative terms and fractions.** With negative terms the copy hangs
+from the top of the rectangle; where a positive and a negative part
+overlap they cancel, and those parts are hatched. For fractions the
+working keeps the denominator: 6 × 7/2 over 2 becomes 3 × 7/2 = 21/2.
+
+![](images/v24/media/v2image14.png){width="3.2in"
+height="2.970716316710411in"}
+
+![](images/v24/media/v2image15.png){width="3.2in"
+height="2.9073162729658795in"}
+
+Messages: an AP needs 2 to 100 terms; a list whose differences are not
+all the same is not an AP; step is 0 to 7; terms must be a whole number;
+whole numbers or integers that a fraction or negative difference would
+break say which kind to use instead.
+
+## Divisibility rules with Dienes pieces: show divisibility
+
+A rule for divisibility says which part of a number to look at instead
+of dividing. The reason can be seen with Dienes pieces: split every
+piece into groups of the divisor, and only what is left over has to be
+checked. This follows Maker Math Book 1 [@makermath1].
+
+show divisibility \[1236\] by \[3\] step \[auto\] pause \[1.5\] secs at
+\[ \] clear stage \[✓\] draws every piece of the number in 3D (thousands
+purple, hundreds green, tens blue, ones orange) and splits each piece
+the book's way, in a lighter and a darker shade of its colour. What is
+left over is a +1 (an orange cube) or a −1 (a black cube). Whole numbers
+from 1 to 9999; divisor 2 to 11 from the menu.
+
+**Steps.** 0 the question: the pieces; 1 the split; 2 the leftovers
+collected in a row; 3 the check: the leftovers grouped by the divisor,
+with the answer in green (divisible) or red (not). Below: 1236 by 3,
+steps 0 to 3. For 3 a hundred is 3 bands of 3 rows and a last row 3 +
+3 + 3 + 1, a ten is 3 + 3 + 3 + 1, and the thousand's 10 leftover ones
+regroup as 3 + 3 + 3, so 1 is left: the leftovers add up the digits.
+
+![](images/v24/media/v2image16.png){width="6.2in"
+height="4.278511592300962in"}
+
+**The other rules.** 2 and 5: thousands, hundreds and tens split into 2s
+(5s), only the ones are left. 10: only the ones. 9: like 3, in 9s. 4: a
+hundred is four quarters of 25, a ten is 4 + 4 + 2, and tens pair into
+20s. 8: a thousand is 8 blocks of 125, a hundred is 10 columns of 8 and
+two 4 × 2 groups with 2 × 2 left, a ten is 8 + 2. 11: a one is +1, a ten
+is 11 − 1 (an orange +1 completes 11, a black −1 is left), a hundred is
+99 + 1, a thousand is 10 hundreds, so 11 − 1; the +1s and −1s pair off
+as zeros. 6 does the 2 test, then the 3 test (6 steps). Below: 2136 by
+8, 1342 by 11, 1316 by 4 and 1235 by 5, at step 4.
+
+![](images/v24/media/v2image17.png){width="6.2in"
+height="4.406610892388452in"}
+
+**Divisible by 7.** Step 0 is the pieces. Then five steps: 1 every
+column of 10 is 7 + 3; each one gets 6 more ones below it to make a
+column of 7, and the zeros added for them are a black −1 block, as wide
+as the ones and 6 high. 2 what is divisible by 7 fades away, leaving a
+strip 3 high and the black block. 3 the black block splits into two
+halves 3 high. 4 the halves go side by side and slide down onto the end
+of the strip. 5 the strip is 3 high and 3 is not divisible by 7, so its
+length must be: the tens take away 2 × the ones (47 − 12 = 35 = 5 × 7
+for 476). If that length is 70 or more, a new round starts with it
+(3496, then 337, then 19).
+
+![](images/v24/media/v2image18.png){width="6.2in"
+height="4.906197506561679in"}
+
+**step and what it reports.** step 0 shows the question (the pieces);
+auto plays every step, waiting pause seconds between them; 1, 2, 3...
+plays that step only, from the picture of the step before (a new round
+of 7 starts with its pieces as a step of its own). The pictures below
+keep the old numbering, 1 for the pieces. at is the top left of the
+picture, as a list x, y; empty means the top left of the stage. A big
+number is drawn smaller, on more than one row. The block reports a list
+of pairs: item steps of it is the list of step captions, item number of
+steps of it is how many there are, and item divisible of it is true or
+false.
+
+Messages: a whole number from 1 to 9999; a divisor from 2 to 11; a step
+past the end shows the last picture and says how many steps there are.
