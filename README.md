@@ -1,4 +1,4 @@
-# Auro-Snap-
+# Auro Snap
 
 Math modules in Snap! to visualise and build projects.
 
@@ -16,8 +16,8 @@ This repository holds the source of the **Auro Snap** book, written with [Quarto
 3. Get the book:
 
    ```bash
-   git clone https://github.com/STEMland-Auroville/Auro-Snap.git
-   cd Auro-Snap-
+   git clone https://github.com/stemland-auroville/aurosnap.git
+   cd aurosnap
    ```
 
 4. Only for PDF output, install TinyTeX:
@@ -113,7 +113,7 @@ quarto render --to html
 quarto publish gh-pages --no-render
 ```
 
-The first run asks you to confirm and creates the `gh-pages` branch. The book is then served at <https://stemland-auroville.github.io/Auro-Snap/>.
+The first run asks you to confirm and creates the `gh-pages` branch. The book is then served at <https://stemland-auroville.github.io/aurosnap/>.
 
 - If you see a 404, wait a few minutes. Then check **Settings → Pages** on GitHub: the source should be the `gh-pages` branch, root folder.
 - To update the site, run the two commands again. Pushing to `main` alone does not update it.
